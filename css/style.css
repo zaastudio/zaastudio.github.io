@@ -211,3 +211,8 @@ input[type=text]:focus,textarea:focus{outline:none;border-color:var(--gold-deep)
 @keyframes musicSpin {
   to { transform: rotate(360deg); }
 }
+@media (prefers-reduced-motion: reduce) {
+  .music-btn.playing {
+    animation: musicSpin 4s linear infinite !important;
+  }
+}
