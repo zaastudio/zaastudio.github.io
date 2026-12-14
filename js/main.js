@@ -101,3 +101,46 @@
   } else { startReveal(); }
   startCountdown();
 })();
+// Background music
+(function () {
+  const music = document.getElementById("bgMusic");
+  const button = document.getElementById("musicBtn");
+  const openBtn = document.getElementById("openBtn");
+
+  if (!music || !button) return;
+
+  function updateButton() {
+    const playing = !music.paused;
+    button.classList.toggle("playing", playing);
+    button.textContent = playing ? "♫" : "♪";
+    button.setAttribute(
+      "aria-label",
+      playing ? "Pause music" : "Play music"
+    );
+  }
+
+  async function playMusic() {
+    try {
+      await music.play();
+    } catch (error) {
+      console.log("Music playback needs user interaction.");
+    }
+    updateButton();
+  }
+
+  if (openBtn) {
+    openBtn.addEventListener("click", playMusic);
+  }
+
+  button.addEventListener("click", async function () {
+    if (music.paused) {
+      await playMusic();
+    } else {
+      music.pause();
+      updateButton();
+    }
+  });
+
+  music.addEventListener("play", updateButton);
+  music.addEventListener("pause", updateButton);
+})();
