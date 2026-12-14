@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Wedding of Bride &amp; Groom</title>
+  <meta name="description" content="You are warmly invited to our wedding.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FBF8F1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="locked" data-page="home">
+
+  <!-- Opening invitation -->
+  <div class="cover" id="cover" role="dialog" aria-label="Wedding invitation">
+    <div class="panel l">
+      <svg class="orn corner tl" viewBox="0 0 140 140" aria-hidden="true"><use href="#corner"/></svg>
+      <svg class="orn corner bl" viewBox="0 0 140 140" aria-hidden="true"><use href="#corner"/></svg>
+    </div>
+    <div class="panel r">
+      <svg class="orn corner tr" viewBox="0 0 140 140" aria-hidden="true"><use href="#corner"/></svg>
+      <svg class="orn corner br" viewBox="0 0 140 140" aria-hidden="true"><use href="#corner"/></svg>
+    </div>
+    <div class="cover-inner">
+      <p class="soft">The Wedding of</p>
+      <div class="cover-names">
+        <span data-bind="bride">Bride</span>
+        <i>&amp;</i>
+        <span data-bind="groom">Groom</span>
+      </div>
+      <svg class="orn divider" viewBox="0 0 240 24" aria-hidden="true"><use href="#divider"/></svg>
+      <p class="soft">Dear <span id="guestName">guest</span>,</p>
+      <p class="cover-note">You are warmly invited to celebrate with us.</p>
+      <button class="btn btn-solid" id="openBtn" type="button">Open invitation</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Invitation home"><span data-bind="initials">B &amp; G</span></a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Invitation</a>
+      <a href="rsvp.html">RSVP &amp; wishes</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <svg class="orn corner tl" viewBox="0 0 140 140" aria-hidden="true"><use href="#corner"/></svg>
+      <svg class="orn corner tr" viewBox="0 0 140 140" aria-hidden="true"><use href="#corner"/></svg>
+      <svg class="orn corner bl" viewBox="0 0 140 140" aria-hidden="true"><use href="#corner"/></svg>
+      <svg class="orn corner br" viewBox="0 0 140 140" aria-hidden="true"><use href="#corner"/></svg>
+      <div class="hero-inner">
+        <p class="soft reveal">The Wedding of</p>
+        <h1 class="hero-names reveal" style="--d:.12s">
+          <span data-bind="bride">Bride</span>
+          <i>&amp;</i>
+          <span data-bind="groom">Groom</span>
+        </h1>
+        <svg class="orn divider reveal" style="--d:.24s" viewBox="0 0 240 24" aria-hidden="true"><use href="#divider"/></svg>
+        <p class="hero-date reveal" style="--d:.36s" data-bind="dateLong"></p>
+        <p class="hero-note reveal" style="--d:.48s">Together with our families, we invite you to celebrate the beginning of our life together.</p>
+      </div>
+      <span class="cue" aria-hidden="true"></span>
+    </section>
+
+    <section class="section alt" id="story">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Prewedding moments</h2>
+          <svg class="orn divider" viewBox="0 0 240 24" aria-hidden="true"><use href="#divider"/></svg>
+          <p>A few frames from the days leading up to this one.</p>
+        </div>
+        <div class="gallery">
+          <figure class="frame reveal" style="--d:.1s">
+            <img src="assets/prewedding-2.jpg" alt="Prewedding portrait of the couple" loading="lazy" onerror="this.parentElement.classList.add('missing')">
+            <svg class="orn ph" viewBox="0 0 24 24" aria-hidden="true"><use href="#bloom"/></svg>
+          </figure>
+          <figure class="frame arch reveal">
+            <img src="assets/prewedding-1.jpg" alt="Prewedding photograph of the couple" loading="lazy" onerror="this.parentElement.classList.add('missing')">
+            <svg class="orn ph" viewBox="0 0 24 24" aria-hidden="true"><use href="#bloom"/></svg>
+          </figure>
+          <figure class="frame reveal" style="--d:.2s">
+            <img src="assets/prewedding-3.jpg" alt="Prewedding photograph of the couple together" loading="lazy" onerror="this.parentElement.classList.add('missing')">
+            <svg class="orn ph" viewBox="0 0 24 24" aria-hidden="true"><use href="#bloom"/></svg>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="countdown">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Counting the days</h2>
+          <svg class="orn divider" viewBox="0 0 240 24" aria-hidden="true"><use href="#divider"/></svg>
+          <p data-bind="dateLong"></p>
+        </div>
+        <div class="cd reveal" id="cd" role="timer" aria-live="off">
+          <div><b id="cd-d">00</b><span>days</span></div>
+          <div><b id="cd-h">00</b><span>hours</span></div>
+          <div><b id="cd-m">00</b><span>minutes</span></div>
+          <div><b id="cd-s">00</b><span>seconds</span></div>
+        </div>
+        <p class="cd-done" id="cd-done" hidden>The celebration has begun. Thank you for being part of it.</p>
+      </div>
+    </section>
+
+    <section class="section alt" id="events">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>Akad and reception</h2>
+          <svg class="orn divider" viewBox="0 0 240 24" aria-hidden="true"><use href="#divider"/></svg>
+          <p>We would be honoured to have you with us for both.</p>
+        </div>
+        <div class="events">
+          <article class="event reveal">
+            <h3 data-akad="title">Akad Nikah</h3>
+            <p class="event-date" data-bind="dateLong"></p>
+            <p class="event-time" data-akad="time"></p>
+            <p class="event-venue" data-akad="venue"></p>
+            <p class="event-addr" data-akad="address"></p>
+            <a class="btn" data-map="akad" target="_blank" rel="noopener">View on Google Maps</a>
+          </article>
+          <article class="event reveal" style="--d:.15s">
+            <h3 data-reception="title">Reception</h3>
+            <p class="event-date" data-bind="dateLong"></p>
+            <p class="event-time" data-reception="time"></p>
+            <p class="event-venue" data-reception="venue"></p>
+            <p class="event-addr" data-reception="address"></p>
+            <a class="btn" data-map="reception" target="_blank" rel="noopener">View on Google Maps</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section closing" id="closing">
+      <div class="wrap reveal">
+        <svg class="orn divider" viewBox="0 0 240 24" aria-hidden="true"><use href="#divider"/></svg>
+        <h2>With gratitude</h2>
+        <p>Your presence and your prayers are the gift we will treasure most. Please let us know if you can join us, and leave a wish for the day.</p>
+        <a class="btn btn-solid" href="rsvp.html">RSVP and leave a wish</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>With love, <span data-bind="bride">Bride</span> &amp; <span data-bind="groom">Groom</span></p>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
