@@ -187,3 +187,27 @@ input[type=text]:focus,textarea:focus{outline:none;border-color:var(--gold-deep)
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .cue{display:none}
 }
+/* Floating music button */
+.music-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 9999;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 50%;
+  background: #a77c70;
+  color: #fff;
+  font-size: 25px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,.15);
+}
+
+.music-btn.playing {
+  animation: musicSpin 4s linear infinite;
+}
+
+@keyframes musicSpin {
+  to { transform: rotate(360deg); }
+}
